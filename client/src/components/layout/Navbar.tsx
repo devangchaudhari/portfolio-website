@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Download, Code2 } from 'lucide-react';
+import { Menu, X, Download, Code2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../../hooks/useTheme';
 import { useActiveSection, scrollToSection } from '../../hooks/useActiveSection';
 import { siteConfig } from '../../data/config';
 
@@ -16,7 +15,6 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar() {
-  const { theme, toggle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -87,8 +85,6 @@ export function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-2">
-          
-
           <a
             href={siteConfig.resumeFile}
             download
@@ -102,18 +98,6 @@ export function Navbar() {
 
         {/* Mobile Actions */}
         <div className="flex md:hidden items-center gap-2">
-          <button
-            onClick={toggle}
-            className="btn-ghost p-2 rounded-lg"
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Moon className="w-4 h-4" aria-hidden="true" />
-            )}
-          </button>
-
           <button
             onClick={() => setMenuOpen(prev => !prev)}
             className="btn-ghost p-2 rounded-lg"
