@@ -31,5 +31,12 @@
     "data-engineering"
   ],
   "author": "Devang Chaudhari",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^6.4.17"
+  }
 }
